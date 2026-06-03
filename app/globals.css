@@ -1,0 +1,433 @@
+/* Revolut-inspired theme tokens.
+   Revolut's brand leans on deep near-black surfaces, high contrast white text,
+   generous rounding, and an electric blue/violet gradient accent. */
+
+:root {
+  --rev-bg: #0a0a0f;
+  --rev-bg-elev: #14141c;
+  --rev-surface: #1b1b26;
+  --rev-surface-2: #23232f;
+  --rev-border: #2c2c3a;
+  --rev-text: #ffffff;
+  --rev-text-muted: #a0a0b0;
+  --rev-text-dim: #6b6b7b;
+
+  --rev-accent: #2f6bff; /* Revolut electric blue */
+  --rev-accent-2: #7a5cff; /* violet */
+  --rev-gradient: linear-gradient(135deg, #2f6bff 0%, #7a5cff 100%);
+
+  --risk-high: #ff4d4f;
+  --risk-medium: #ffa53d;
+  --risk-low: #ffd84d;
+  --risk-clear: #2fd07f;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--rev-bg);
+  color: var(--rev-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--rev-accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Layout ---------------------------------------------------------------- */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--rev-border);
+  background: rgba(10, 10, 15, 0.8);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.wordmark .logo-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--rev-gradient);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.wordmark .sub {
+  color: var(--rev-text-muted);
+  font-weight: 500;
+}
+
+.container {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  flex: 1;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+  background: var(--rev-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  color: var(--rev-text-muted);
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Card ------------------------------------------------------------------ */
+.card {
+  background: var(--rev-surface);
+  border: 1px solid var(--rev-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+/* Form ------------------------------------------------------------------ */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.field.full {
+  grid-column: 1 / -1;
+}
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rev-text-muted);
+}
+.field .hint {
+  font-weight: 400;
+  color: var(--rev-text-dim);
+}
+.field input {
+  background: var(--rev-bg-elev);
+  border: 1px solid var(--rev-border);
+  border-radius: var(--radius-sm);
+  padding: 13px 14px;
+  color: var(--rev-text);
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field input::placeholder {
+  color: var(--rev-text-dim);
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--rev-accent);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.18);
+}
+
+.actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-primary {
+  background: var(--rev-gradient);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 14px 26px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.05s;
+}
+.btn-primary:hover {
+  opacity: 0.92;
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--rev-text-muted);
+  border: 1px solid var(--rev-border);
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn-ghost:hover {
+  color: var(--rev-text);
+  border-color: var(--rev-text-dim);
+}
+
+/* Status / errors ------------------------------------------------------- */
+.error-banner {
+  margin-top: 20px;
+  background: rgba(255, 77, 79, 0.1);
+  border: 1px solid rgba(255, 77, 79, 0.4);
+  color: #ffb3b4;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 14px;
+}
+
+.loading {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--rev-text-muted);
+  font-size: 15px;
+}
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--rev-border);
+  border-top-color: var(--rev-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Result card ----------------------------------------------------------- */
+.result {
+  margin-top: 28px;
+}
+.result-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.result-header .name {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #0a0a0f;
+}
+.risk-badge .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+}
+.risk-High {
+  background: var(--risk-high);
+}
+.risk-Medium {
+  background: var(--risk-medium);
+}
+.risk-Low {
+  background: var(--risk-low);
+}
+.risk-Clear {
+  background: var(--risk-clear);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.chip {
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rev-border);
+  background: var(--rev-surface-2);
+  color: var(--rev-text-muted);
+}
+.chip.on {
+  border-color: transparent;
+  color: #0a0a0f;
+  background: var(--risk-high);
+}
+.chip.on.pep {
+  background: var(--rev-accent);
+  color: #fff;
+}
+.chip.on.rca {
+  background: var(--rev-accent-2);
+  color: #fff;
+}
+.chip.on.sanction {
+  background: var(--risk-high);
+}
+.chip.on.adverse {
+  background: var(--risk-medium);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--rev-border);
+  border: 1px solid var(--rev-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.field-row {
+  background: var(--rev-surface);
+  padding: 14px 16px;
+}
+.field-row.full {
+  grid-column: 1 / -1;
+}
+.field-row .k {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--rev-text-dim);
+  margin-bottom: 5px;
+}
+.field-row .v {
+  font-size: 15px;
+  color: var(--rev-text);
+  word-break: break-word;
+}
+.field-row .v.muted {
+  color: var(--rev-text-dim);
+}
+
+.section-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rev-text-dim);
+  margin: 24px 0 10px;
+}
+.reasoning {
+  background: var(--rev-bg-elev);
+  border: 1px solid var(--rev-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  line-height: 1.6;
+  font-size: 15px;
+  color: var(--rev-text);
+  white-space: pre-wrap;
+}
+
+.refs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.refs li {
+  background: var(--rev-bg-elev);
+  border: 1px solid var(--rev-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.refs li .ref-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+.refs li .ref-url {
+  font-size: 12.5px;
+  color: var(--rev-text-dim);
+  word-break: break-all;
+}
+
+.footer-note {
+  margin-top: 40px;
+  text-align: center;
+  color: var(--rev-text-dim);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 620px) {
+  .form-grid,
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .field.full,
+  .field-row.full {
+    grid-column: 1 / -1;
+  }
+}
